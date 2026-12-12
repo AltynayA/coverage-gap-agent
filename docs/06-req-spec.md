@@ -68,7 +68,7 @@ The system shall log every prompt sent to the LLM and every response received, w
 
 **Acceptance criterion:** A log file exists for each run, containing one entry per prompt with the fields above.
 
-## 4. Non-Functional Requirements
+## 6.4 Non-Functional Requirements
 
 ### NFR-1: Coverage improvement (Must)
 
@@ -112,7 +112,7 @@ The static analysis, generation, and coverage measurement components shall be se
 
 **Acceptance criterion:** Each component has a documented interface. Replacing the coverage tool requires changes only in the coverage module.
 
-## 5. Traceability to Literature Review
+## 6.5 Traceability to Literature Review
 
 | Requirement | Source in literature review |
 |---|---|
@@ -126,12 +126,12 @@ The static analysis, generation, and coverage measurement components shall be se
 | NFR-4 | Section 4.3 (mutation score as complementary metric) |
 | NFR-6 | Section 4.1 (LLM inference cost as justification for the floor) |
 
-## 6. Priorities Summary
+## 6.6 Priorities Summary
 
 | Priority | Count | Requirements |
 |---|---|---|
-| Must | 6 | FR-1, FR-2, FR-3, FR-4, FR-5, NFR-1, NFR-2, NFR-3 |
-| Should | 5 | FR-6, FR-7, FR-8, NFR-4, NFR-5, NFR-6 |
+| Must | 8 | FR-1, FR-2, FR-3, FR-4, FR-5, NFR-1, NFR-2, NFR-3 |
+| Should | 6 | FR-6, FR-7, FR-8, NFR-4, NFR-5, NFR-6 |
 | Could | 2 | FR-9, NFR-7 |
 
 Must requirements define the minimum viable system in case of time pressure. Should requirements define the version needed for the full evaluation. The Could requirements are additional improvements.
