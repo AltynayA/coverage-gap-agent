@@ -1,5 +1,5 @@
 
-# Development of an Al Agent for Automated Code Coverage Gap Detection and Unit Test Generation
+# Development of an AI Agent for Automated Code Coverage Gap Detection and Unit Test Generation
 
 **Author:** Altynay Ayazbayeva  
 **Supervisor:** Praveen Kumar
@@ -46,13 +46,13 @@ The repository is organized into documentation and source code:
 │   ├── 05-technology-comparison.md
 │   ├── 06-req-spec.md
 │   ├── 07-architecture.md
-│   ├── 08-prototype.md
-│   ├── 09-verification-evaluation-plan.md
-│   ├── 10-project-management.md
+│   ├── 08-ux-prototype.md
+│   ├── 09-verification-plan.md
+│   ├── 10-pm-risks.md
 │   ├── 11-supervisor-feedback.md
-│   └── appendix-a-evidence.md
+│   └── appendix-a-feedback.md
 ├── src/              # agent core source code (Python)
-└── tests/            # automted tests for the agent
+└── tests/            # automated tests for the agent
 ```
 ## Links
 

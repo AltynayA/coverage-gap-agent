@@ -1,7 +1,7 @@
 # 1. Project Proposal
 
 ## 1.1 Project Title
-Development of an Al Agent for Automated Code Coverage Gap Detection and Unit Test Generation
+Development of an AI Agent for Automated Code Coverage Gap Detection and Unit Test Generation
 
 ## 1.2 Problem Statement
 Developer rely on code coverage metrics to idenitfy untested lines.However, identifying these gaps is slow, manual, and error-prone.
