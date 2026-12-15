@@ -31,7 +31,7 @@ Build an Agentic AI tool that automatically finds uncovered code and generates u
 | In | Out|
 | :---     | :---:    | 
 | Python projects     | Integration tests or end-to-end tests   | 
-| Unit tests only     | IDE plugins (future work)    | 
+| Unit tests only     | Plugoins for other IDEs (future work)    | 
 | Agent core as a Python package with a CLI | Chat-based assistant |
 | VS Code extension, MVP feature set     | GUI interface   | 
 | Line and branch poverage metrics    | Cost optimization   | 
