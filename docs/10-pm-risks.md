@@ -23,7 +23,7 @@ The author is responsible for all areas: documentation, design, implementation, 
 | VS Code MVP | 15 Mar 2027 | Gap display, agent integration, test review diff view |
 | Final Defense | 15 May 2027 | Complete system, full evaluation, final report |
 
-Each submission is tagged (`pre-defense-1`, `pre-defense-2`, `final-pre-defense`) and includes the repository link, a summary of completed work, known limitations, and outstanding tasks. Tags are never moved after submission.
+Each submission is tagged (`prob-period-1`, `pre-defense-2`, `final-pre-defense`) and includes the repository link, a summary of completed work, known limitations, and outstanding tasks. Tags are never moved after submission.
 
 ## 10.4 Task Breakdown (YouTrack)
 
