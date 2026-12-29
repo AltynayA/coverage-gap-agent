@@ -2,7 +2,7 @@
 
 ## 6.1 Purpose and Scope
 
-This document specifies the functional and non-functional requirements for an agentic AI system that improves unit test coverage for Python modules. The system extracts static constraints before generation, uses coverage feedback to drive iteration, and reports both coverage and mutation score. Requirements are derived from the literature review (Sections 4–5) and from the proposed system's technology choices.
+This document specifies the functional and non-functional requirements for an agentic AI system that improves unit test coverage for Python modules. The system extracts static constraints before generation, uses coverage feedback to drive iteration, and reports both coverage and mutation score. Requirements are derived from the literature review (Sections 3–4) and from the proposed system's technology choices.
 
 ## 6.2 Stakeholders
 
@@ -28,7 +28,7 @@ The system shall measure line and branch coverage after each generation round us
 
 ### FR-3: Iterative generation loop (Must)
 
-The system shall repeat the generate → execute → measure → re-prompt cycle until a stopping condition is met. Stopping conditions: coverage reaches 100%, no coverage improvement across N consecutive iterations (default N = 3), or the time budget expires.
+The system shall repeat the generate → execute → measure → re-prompt cycle until a stopping condition is met. Stopping conditions: coverage reaches 100%, no coverage improvement across N consecutive iterations (default N = 3), or the time or token budget is exhausted.
 
 **Acceptance criterion:** The loop runs at least two iterations on a module that does not reach 100% coverage in the first iteration. Verified by log inspection.
 
@@ -52,7 +52,7 @@ The system shall report line coverage, branch coverage, and mutation score per m
 
 ### FR-7: Benchmark harness (Should)
 
-The system shall be runnable on the CodaMosa benchmark suite and on the Pynguin benchmark, so that its coverage can be compared against published baselines.
+The system shall be runnable on the CodaMosa benchmark suite and on the Pynguin benchmark, so that its coverage can be compared against baselines run under the same conditions.
 
 **Acceptance criterion:** A single command runs the system on a specified benchmark subset and writes results in a CSV file with columns matching the baseline reports.
 
@@ -62,7 +62,7 @@ The system shall expose configuration for the LLM model, temperature, token budg
 
 **Acceptance criterion:** Changing the model in the configuration file changes the model used in the API call, with no code change.
 
-### FR-9: Prompt and result logging (Could)
+### FR-9: Prompt and result logging (Must)
 
 The system shall log every prompt sent to the LLM and every response received, with timestamps and token counts.
 
@@ -70,11 +70,11 @@ The system shall log every prompt sent to the LLM and every response received, w
 
 ## 6.4 Non-Functional Requirements
 
-### NFR-1: Coverage improvement (Must)
+### NFR-1: Coverage improvement (Should)
 
-The system shall achieve line+branch coverage at least 5 percentage points above CoverUp on the same benchmark subset, under the same token budget.
+The system shall achieve combined line and branch coverage at least 5 percentage points higher than CoverUp.
 
-**Acceptance criterion:** Measured on at least 30 modules from the CodaMosa suite. Verified in the verification and evaluation plan.
+**Acceptance criterion:** Both tools run 3 times on the same 30 or more CodaMosa modules with the same LLM version, token budget and Python version. The mean per-module difference (using the mediual of 3 runs) is reported, whether or not the target is met.
 
 ### NFR-2: Measurement overhead (Must)
 
@@ -84,15 +84,15 @@ The coverage measurement tool shall add negligible per-execution overhead, so th
 
 ### NFR-3: Reproducibility (Must)
 
-The system shall produce the same results (same tests, same coverage) when run twice with the same configuration, model version, temperature, and seed.
+The system shall record everything needed to repeat an experiment produce the same results: configuration, model version, temperature, and seed, code commit, package versions, prompts and responses
 
-**Acceptance criterion:** Two runs with identical configuration produce identical coverage reports. Verified by running the same module twice and comparing.
+**Acceptance criterion:** An experiment can be rerun from its saved configuration. Because LLM outputs vary, results are reported as median, minimum and maximum over 3 runs.
 
 ### NFR-4: Fault detection (Should)
 
 The system shall report mutation score alongside coverage, so that test quality is assessed on both dimensions.
 
-**Acceptance criterion:** Mutation score is included in the final report for every module where a mutation tool (e.g., MutPy) can run.
+**Acceptance criterion:** Mutation score is included in the final report for every module where a mutation tool (e.g., mutmut) can run.
 
 ### NFR-5: Time budget (Should)
 
@@ -114,24 +114,24 @@ The static analysis, generation, and coverage measurement components shall be se
 
 ## 6.5 Traceability to Literature Review
 
-| Requirement | Source in literature review |
+| Requirement | Source |
 |---|---|
-| FR-1 | Section 3.4 (reactive static analysis gap); Section 6 (proactive injection) |
-| FR-2, FR-6 | Section 2.2 (coverage feedback); Section 4.3 (coverage and mutation complementary) |
-| FR-3, FR-4 | Section 3.2 (execution feedback); Section 3.1 (coverage loop) |
-| FR-5 | Section 3.1 (CoverUp, TestWeaver output pytest) |
-| FR-7 | Section 4.1, 4.2 (baselines) |
-| NFR-1 | Section 6 (gap: proposed system should exceed baseline) |
-| NFR-2 | Section 2.2 (feedback loop); Section 4.1 (cost of iteration) |
-| NFR-4 | Section 4.3 (mutation score as complementary metric) |
-| NFR-6 | Section 4.1 (LLM inference cost as justification for the floor) |
+| FR-1 | Sections 3.3.4, 3.6 (static analysis timing gap) |
+| FR-2 | Section 3.3.1 (coverage feedback) |
+| FR-3, FR-4 | Sections 3.3.1, 3.3.2 (coverage and execution feedback) |
+| FR-5 | Section 3.3.1 (CoverUp, TestWeaver) |
+| FR-6, NFR-4 | Sections 3.3.3, 3.4.3 (coverage and mutation are complementary) |
+| FR-7 | Section 3.4 (baselines) |
+| NFR-1 | Sections 3.6, 4.4 (research gap) |
+| NFR-2 | Section 5.2 (measurement overhead) |
+| NFR-6 | Section 3.4.1 (cost of LLM calls) |
 
 ## 6.6 Priorities Summary
 
 | Priority | Count | Requirements |
 |---|---|---|
-| Must | 8 | FR-1, FR-2, FR-3, FR-4, FR-5, NFR-1, NFR-2, NFR-3 |
-| Should | 6 | FR-6, FR-7, FR-8, NFR-4, NFR-5, NFR-6 |
-| Could | 2 | FR-9, NFR-7 |
+| Must | 8 | FR-1, FR-2, FR-3, FR-4, FR-5, FR-9, NFR-2, NFR-3 |
+| Should | 7 | FR-6, FR-7, FR-8, NFR-1, NFR-4, NFR-5, NFR-6 |
+| Could | 1 |  NFR-7 |
 
 Must requirements define the minimum viable system in case of time pressure. Should requirements define the version needed for the full evaluation. The Could requirements are additional improvements.
