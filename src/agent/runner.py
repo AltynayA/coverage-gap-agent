@@ -101,5 +101,6 @@ def run_tests(project, source="src", tests="tests", timeout=60):
             covered_branches=len(info.get("executed_branches", [])),
         )
         for name, info in data["files"].items()
+        if (project / name).read_text().strip()
     }
     return RunResult(done.returncode == 0, output, files)
