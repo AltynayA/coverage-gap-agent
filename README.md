@@ -36,23 +36,19 @@ The repository is organized into documentation and source code:
 
 ```text
 ├── README.md
-├── config/           # LLM and budget configuration examples
 ├── diagrams/         # architecture diagrams (mmd, png)
 ├── docs/             # project deliverables
-│   ├── 01-project-proposal.md
-│   ├── 02-evidence-of-relevance.md
-│   ├── 03-lit-review.md
-│   ├── 04-existing-systems-comparison.md
-│   ├── 05-technology-comparison.md
-│   ├── 06-req-spec.md
-│   ├── 07-architecture.md
-│   ├── 08-ux-prototype.md
-│   ├── 09-verification-plan.md
-│   ├── 10-pm-risks.md
-│   ├── 11-supervisor-feedback.md
-│   └── appendix-a-feedback.md
-├── src/              # agent core source code (Python)
-└── tests/            # automated tests for the agent
+├── examples/         # small projects to try the agent on
+├── experiments/      # saved evidence from real runs
+├── scripts/          # helper scripts (try_llm.py runs one real round)
+├── src/           
+│   └── agent/         # agent core
+│       ├── llm.py     # LLM calls and logging
+│       ├── prompts.py # prompt building and code extraction
+│       └── runner.py  # runs tests and measures coverage
+├── tests/             # automated tests for the agent
+├── pytest.ini
+└── requirements.txt
 ```
 ## Links
 
