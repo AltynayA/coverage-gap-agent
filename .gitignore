@@ -1,0 +1,17 @@
+# environment and secrets
+.venv/
+.env
+
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# test and coverage output
+.pytest_cache/
+.coverage
+coverage.json
+htmlcov/
+
+# macOS
+.DS_Store
