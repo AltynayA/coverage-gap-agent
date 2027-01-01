@@ -1,0 +1,22 @@
+import pytest
+from demo.discount import calculate_discount
+
+def test_invalid_user_id():
+    with pytest.raises(ValueError, match="Invalid user ID"):
+        calculate_discount(-1, [100.0, 200.0])
+
+def test_empty_items():
+    result = calculate_discount(1, [])
+    assert result == 0.0
+
+def test_zero_total():
+    result = calculate_discount(1, [0.0, 0.0])
+    assert result == 0.0
+
+def test_discount_for_user_id_below_1000():
+    result = calculate_discount(999, [100.0, 200.0])
+    assert result == 15.0  # 5% of 300.0
+
+def test_discount_for_user_id_1000_or_above():
+    result = calculate_discount(1000, [100.0, 200.0])
+    assert result == 30.0  # 10% of 300.0
