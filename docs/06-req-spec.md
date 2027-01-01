@@ -74,7 +74,7 @@ The system shall log every prompt sent to the LLM and every response received, w
 
 The system shall achieve combined line and branch coverage at least 5 percentage points higher than CoverUp.
 
-**Acceptance criterion:** Both tools run 3 times on the same 30 or more CodaMosa modules with the same LLM version, token budget and Python version. The mean per-module difference (using the mediual of 3 runs) is reported, whether or not the target is met.
+**Acceptance criterion:** Both tools run 3 times on the same 30 or more CodaMosa modules with the same LLM version, token budget and Python version. The mean per-module difference (using the median of 3 runs) is reported, whether or not the target is met.
 
 ### NFR-2: Measurement overhead (Must)
 
@@ -84,7 +84,7 @@ The coverage measurement tool shall add negligible per-execution overhead, so th
 
 ### NFR-3: Reproducibility (Must)
 
-The system shall record everything needed to repeat an experiment produce the same results: configuration, model version, temperature, and seed, code commit, package versions, prompts and responses
+The system shall record everything needed to repeat an experiment: configuration, model version, temperature, seed (if supported), code commit, package versions, prompts and responses.
 
 **Acceptance criterion:** An experiment can be rerun from its saved configuration. Because LLM outputs vary, results are reported as median, minimum and maximum over 3 runs.
 
