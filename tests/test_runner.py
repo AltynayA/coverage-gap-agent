@@ -13,7 +13,8 @@ def make_project(root, test_code):
     (root / "tests").mkdir()
     (root / "src" / "sample.py").write_text(SOURCE)
     (root / "tests" / "test_sample.py").write_text(
-        "from sample import sign\n\n" + test_code)
+        "from sample import sign\n\n" + test_code
+    )
 
 
 def test_reports_gaps(tmp_path):

@@ -33,13 +33,17 @@ class RunResult:
 
     @property
     def line_percent(self):
-        return _percent(sum(f.covered_lines for f in self.files.values()),
-                        sum(f.total_lines for f in self.files.values()))
+        return _percent(
+            sum(f.covered_lines for f in self.files.values()),
+            sum(f.total_lines for f in self.files.values()),
+        )
 
     @property
     def branch_percent(self):
-        return _percent(sum(f.covered_branches for f in self.files.values()),
-                        sum(f.total_branches for f in self.files.values()))
+        return _percent(
+            sum(f.covered_branches for f in self.files.values()),
+            sum(f.total_branches for f in self.files.values()),
+        )
 
 
 def _percent(covered, total):
@@ -47,21 +51,40 @@ def _percent(covered, total):
 
 
 def run_tests(project, source="src", tests="tests", timeout=60):
-    #Run the tests of a project, all paths are relative to `project`."""
+    # Run the tests of a project, all paths are relative to `project`
     project = Path(project).resolve()
     env = os.environ.copy()
     env["PYTHONPATH"] = os.pathsep.join(
-        p for p in (str(project / source), env.get("PYTHONPATH")) if p)
+        p for p in (str(project / source), env.get("PYTHONPATH")) if p
+    )
 
     with tempfile.TemporaryDirectory() as tmp:
         report = Path(tmp) / "coverage.json"
-        command = [sys.executable, "-m", "slipcover", "--branch",
-                   "--source", source, "--json", "--out", str(report),
-                   "-m", "pytest", tests, "-q"]
+        command = [
+            sys.executable,
+            "-m",
+            "slipcover",
+            "--branch",
+            "--source",
+            source,
+            "--json",
+            "--out",
+            str(report),
+            "-m",
+            "pytest",
+            tests,
+            "-q",
+        ]
         try:
-            done = subprocess.run(command, cwd=project, env=env,
-                                  capture_output=True, text=True,
-                                  timeout=timeout)
+            done = subprocess.run(
+                command,
+                check=False,
+                cwd=project,
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=timeout,
+            )
         except subprocess.TimeoutExpired:
             return RunResult(False, f"Timed out after {timeout} s", timed_out=True)
 
