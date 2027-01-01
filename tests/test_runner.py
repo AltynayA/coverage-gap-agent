@@ -1,4 +1,4 @@
-from src.agent.runner import run_tests
+from agent.runner import run_tests
 
 SOURCE = """\
 def sign(x):
